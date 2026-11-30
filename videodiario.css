@@ -1,0 +1,29 @@
+.videos-header {display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:26px}
+.videos-intro {padding-block:60px 46px;text-align:center}
+.videos-intro h1 {font:400 clamp(38px,5.5vw,74px)/1.15 var(--serif);letter-spacing:-.025em}
+.videos-intro h1 em {color:var(--rose);font-style:normal}
+.videos-intro p {margin:26px auto 0;max-width:540px}
+.video-collection {padding-block:24px 70px;display:grid;gap:64px}
+.diary-video {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:72px;padding:42px 56px;background:var(--pink-light);border-radius:24px}
+.movie-frame {position:relative;background:#fffdfa;padding:12px 12px 25px;box-shadow:var(--shadow);rotate:-2deg;max-width:340px;width:100%;margin:auto}
+.movie-frame video {display:block;width:100%;max-height:65dvh;aspect-ratio:464/832;object-fit:contain;background:#201b20}
+.movie-tape {position:absolute;z-index:1;top:-13px;left:calc(50% - 40px);width:80px;height:26px;background:#ead8a8bf;rotate:5deg;pointer-events:none}
+.movie-icon {width:40px;height:40px;color:var(--rose);margin-bottom:24px}
+.movie-copy h2 {font-size:clamp(30px,3.6vw,46px)}
+.movie-copy>p {margin-top:24px;font-size:16px}
+.movie-duration {display:block;margin-top:24px;color:var(--rose);font-weight:800;font-size:13px}
+.videos-footer {display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:26px;border-top:1px solid var(--line);font-size:14px}
+.videos-footer .icon {width:18px}
+@media(max-width:800px) {
+  .videos-header {align-items:flex-start;flex-direction:column;gap:8px;padding-block:20px}
+  .videos-header .brand small {font-size:11px}
+  .videos-intro {padding-block:30px 36px}
+  .videos-intro p {font-size:15px}
+  .diary-video {grid-template-columns:minmax(0,1fr);gap:32px;padding:30px 20px}
+  .movie-frame {max-width:310px;padding:8px 8px 18px}
+  .movie-frame video {max-height:none}
+  .movie-copy {padding-inline:3px}
+  .movie-icon {display:none}
+  .movie-copy>p {font-size:15px;margin-top:18px}
+  .videos-footer {flex-direction:column;align-items:flex-start;gap:8px}
+}

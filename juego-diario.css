@@ -1,0 +1,275 @@
+body:has(.game) {
+  background:#f7e7e6;
+}
+.game {
+  max-width:1320px;
+  padding-block:28px 60px;
+}
+.game>.text-button {
+  font-size:13px;
+}
+.game>header {
+  margin:30px 0 35px;
+  max-width:920px;
+}
+.game>header>.eyebrow {
+  display:none;
+}
+.game h1 {
+  font-family:var(--display);
+  font-weight:500;
+  font-size:clamp(35px,4.5vw,59px);
+  line-height:1.12;
+  letter-spacing:-.025em;
+  color:var(--rose);
+}
+.game h1 em {
+  font-family:var(--serif);
+  font-style:normal;
+  font-weight:400;
+  color:var(--rose);
+}
+.game>header p {
+  font-size:14px;
+  max-width:80ch;
+  line-height:1.85;
+  margin-top:18px;
+}
+.game-layout {
+  grid-template-columns:minmax(0,2.5fr) minmax(250px,1fr);
+  gap:25px;
+}
+.game-room-bar {
+  font-size:12px;
+  gap:9px;
+  margin-bottom:12px;
+}
+.game-room-bar strong {
+  font-family:var(--display);
+  color:var(--rose);
+  font-size:19px;
+}
+.game-room-bar button {
+  background:var(--paper);
+  padding:8px 15px;
+  font-size:12px;
+  min-height:42px;
+  border-color:#b5758d;
+}
+#pixel-house {
+  border:6px solid #77465e;
+  border-radius:15px;
+}
+.game-album {
+  background:var(--paper);
+  border:0;
+  box-shadow:0 10px 35px #70415a0c;
+  border-radius:14px;
+  padding:24px;
+}
+.game-album>.eyebrow {
+  display:none;
+}
+.game-album h2 {
+  font-family:var(--display);
+  font-weight:500;
+  color:var(--rose);
+  font-size:28px;
+}
+.game-album h3 {
+  font-family:var(--display);
+  font-weight:500;
+  font-size:21px;
+}
+.game-album .button {
+  font-size:13px;
+  margin-top:20px;
+  min-height:46px;
+}
+#treasure-count {
+  color:var(--muted);
+}
+#game-treasures {
+  gap:7px;
+  max-height:300px;
+  overflow-y:auto;
+}
+#game-treasures li {
+  background:var(--pink-light);
+  font-size:11px;
+  padding:5px 9px;
+  border-radius:12px;
+  color:#71344e;
+  line-height:1.4;
+}
+#game-photos figure {
+  box-shadow:0 4px 10px #57362615;
+}
+#game-photos figcaption {
+  font-family:var(--display);
+}
+.game-hint {
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:clamp(10px,1.02vw,14px);
+  line-height:1.35;
+  color:#77344f;
+  background:#fff6e9d4;
+}
+.room-notice {
+  font-weight:500;
+}
+.game-keys {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:13px;
+}
+.game-pad {
+  padding:15px 18px;
+  background:#edc8d4;
+  border-radius:14px;
+  max-width:470px;
+  margin:15px auto 0;
+  justify-content:center;
+}
+.game-pad button {
+  min-width:48px;
+  min-height:48px;
+  background:var(--paper);
+  border:0;
+  border-radius:12px;
+  box-shadow:0 4px 9px #85526924;
+  line-height:1;
+}
+.game-pad button:active {
+  translate:0 2px;
+  box-shadow:0 2px 6px #85526924;
+}
+#game-search {
+  font-size:13px;
+  background:var(--rose);
+  color:white;
+  margin-left:7px;
+}
+.game-discovery {
+  font-family:var(--display);
+  font-weight:500;
+}
+.finale-heading>span {
+  display:none;
+}
+.finale-heading h2 {
+  font-family:var(--display);
+}
+.finale-bottom button {
+  min-height:38px;
+}
+@media(max-width:900px) {
+  .game-layout {
+    grid-template-columns:1fr;
+  }
+  .game-album {
+    padding:22px;
+  }
+  .game>header {
+    margin-top:24px;
+  }
+  .game>header p {
+    font-size:13px;
+  }
+  .game-album #game-photos {
+    max-width:260px;
+  }
+}
+@media(max-width:480px) {
+  .game {
+    width:calc(100% - 24px);
+    padding-top:18px;
+  }
+  .game h1 {
+    font-size:35px;
+  }
+  .game>header {
+    margin-bottom:25px;
+  }
+  .game>header p {
+    font-size:13px;
+    line-height:1.75;
+  }
+  .game-room-bar {
+    font-size:12px;
+    gap:7px;
+  }
+  .game-room-bar strong {
+    font-size:17px;
+  }
+  .game-room-bar button {
+    font-size:12px;
+    padding:8px 10px;
+  }
+  .game-hint {
+    font-size:11px;
+    padding:4px 8px;
+  }
+  #pixel-house {
+    border-width:5px;
+  }
+  .game-pad {
+    gap:8px;
+    padding:13px 10px;
+  }
+  .game-pad button {
+    min-width:44px;
+    padding:6px 10px;
+  }
+  .game-keys {
+    font-size:12px;
+  }
+  #game-search {
+    margin-left:0;
+  }
+  .game-discovery {
+    padding:14px;
+    width:72%;
+    gap:7px;
+  }
+  .game-discovery strong {
+    font-size:13px;
+  }
+  .discovery-icon svg {
+    width:60px;
+    height:60px;
+  }
+  .cat-discovery .discovery-icon {
+    padding:9px;
+  }
+  .cat-discovery .discovery-icon svg {
+    width:68px;
+    height:68px;
+  }
+  .game-discovery.cat-discovery {
+    padding-block:17px;
+  }
+  .finale-bottom button {
+    min-height:32px;
+    padding:5px 10px;
+  }
+  .game-album .button {
+    width:100%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .game-pad button {
+    transition:none;
+  }
+}
+.touch-device .game-pad {
+  display:flex;
+}
+
+.game-discovery {
+  box-shadow:0 10px 28px #51344438;
+}
+.room-notice {
+  box-shadow:0 6px 18px #71344e25;
+}

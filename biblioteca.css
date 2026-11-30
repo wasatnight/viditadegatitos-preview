@@ -1,0 +1,36 @@
+body {background:#f9e7dd}
+.library-header {display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:26px}
+.library-header>.text-button .icon {rotate:180deg;width:18px}
+.library-intro {padding-block:70px 32px;text-align:center}
+.library-intro h1 {font:400 clamp(40px,5.8vw,76px)/1.13 var(--serif);letter-spacing:-.025em}
+.library-intro h1 em {font-style:normal;color:var(--rose)}
+.library-intro>p {max-width:560px;margin:26px auto 0;font-size:17px}
+.library-search {text-align:left;max-width:540px;margin:38px auto 0}
+.library-search label {display:block;font-weight:800;margin-bottom:9px}
+.library-search input {width:100%;border:1px solid #ba8a98;border-radius:12px;background:var(--paper);padding:14px 18px;font-size:16px;min-height:52px}
+.library-search input::placeholder {color:var(--muted);opacity:1}
+#reading-count {font-size:13px;color:var(--muted);margin-top:10px}
+.library-shelves {padding-block:28px 90px;min-height:360px}
+.library-shelves .guide-notes {gap:48px 30px}
+.library-shelves .guide-note:nth-child(3n+1) {background:#fffaf0;rotate:-2deg}
+.library-shelves .guide-note:nth-child(3n+2) {background:var(--butter);rotate:1.5deg}
+.library-shelves .guide-note:nth-child(3n) {background:#edcbd4;rotate:-1deg}
+.library-shelves .guide-note:hover {rotate:0deg}
+.library-shelves .guide-note {min-height:360px}
+.library-shelves .guide-note p {flex:1}
+.library-empty {text-align:center;padding-block:35px}
+.library-empty h2 {font-size:32px}
+.library-empty p {margin:20px auto}
+.library-footer {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:26px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:800px) {
+  .library-header {align-items:flex-start;gap:16px;flex-direction:column;padding-block:20px 10px}
+  .library-header .brand small {font-size:11px}
+  .library-intro {padding-top:42px}
+  .library-intro>p {font-size:16px}
+  .library-shelves .guide-notes {max-width:540px;gap:42px}
+  .library-shelves .guide-note {min-height:0}
+  .library-footer {align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .library-shelves .guide-note {transition:none}
+}

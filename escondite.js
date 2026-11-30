@@ -16,7 +16,7 @@
     ['Cuarto de juegos','#e4b8ce','rascador','túnel','caja de juguetes'],
   ];
   const layouts = [
-    [[24,55,100,42],[253,171,30,28],[183,75,43,24]],
+    [[44,36,100,42],[253,171,30,28],[183,75,43,24]],
     [[24,46,105,34],[112,103,83,47],[251,167,40,32]],
     [[200,43,85,42],[25,91,37,76],[94,172,31,29]],
     [[225,55,54,54],[25,164,47,32],[80,46,77,27]],
@@ -29,8 +29,8 @@
   })));
   const extraFurniture = [
   [
-    ["mesa de centro", 62, 171, 43, 23, 4],
-    ["maceta", 34, 172, 20, 24, 6]
+    ["mesa de centro", 186, 40, 43, 23, 4],
+    ["maceta", 244, 40, 20, 24, 6]
   ],
   [
     ["despensa", 251, 51, 34, 49, 1],
@@ -64,9 +64,9 @@
   const treasures = document.querySelector('#game-treasures');
   const treasureCount = document.querySelector('#treasure-count');
   const souvenirs = [
-    'Lazo rosa', 'Cucharita de madera', 'Estrella de papel',
+    'Lazo rosa', 'Saquito de catnip', 'Estrella de papel',
     'Calcetín mini', 'Botón de corazón', 'Ratón de tela',
-    'Pelota de colores', 'Pescadito de juguete', 'Ovillo de lana',
+    'Pelota de colores', 'Pescadito de juguete', 'Bolita de lana',
     'Pluma suave', 'Cascabel dorado', 'Huellita de papel',
     'Collar de luna', 'Sobre secreto', 'Cajita de cartón',
     'Cepillo de Nini', 'Hoja del jardín', 'Foto de recuerdo',
@@ -312,7 +312,7 @@
     for (let dx=10;dx<w-8;dx+=12) rect(x+dx,y+8,3,h-16,rooms[index][1]);
 
     const details = [
-      [[225,47,23,13,'#a77762'],[231,42,10,9,'#e8b781'],[253,48,16,19,'#8b9b77']],
+      [],
       [[49,51,11,10,'#a97c5d'],[74,51,17,10,'#fff2dd'],[97,51,11,10,'#91a696']],
       [[30,100,7,29,'#a87c8c'],[39,106,8,23,'#e9b885'],[48,98,8,31,'#a5b99a']],
       [[90,48,11,14,'#779dab'],[108,49,15,13,'#eab1ba'],[130,49,12,13,'#a4b697']],
@@ -323,24 +323,25 @@
   }
 
   function decorateLivingRoom() {
-    // Televisor y mueble bajo.
-    rect(172,43,72,21,'#6f5146');
-    rect(176,43,64,14,'#ad795d');
-    rect(180,57,4,8,'#58433b');
-    rect(232,57,4,8,'#58433b');
-    rect(188,29,40,23,'#384d58');
-    rect(192,32,32,15,'#58818b');
-    rect(195,34,10,2,'#a4c7c6');
-    rect(205,48,7,3,'#e4bf76');
+    // Floor lamp in the back-left corner, clear of the sofa arm.
+    rect(17,74,17,4,'#705849');
+    rect(24,49,3,25,'#705849');
+    rect(19,42,13,8,'#e6b957');
+    rect(16,50,19,4,'#f3d184');
 
-    // Lámpara de pie y lámpara pequeña.
-    rect(20,105,17,4,'#705849');
-    rect(27,80,3,25,'#705849');
-    rect(22,73,13,8,'#e6b957');
-    rect(19,81,19,4,'#f3d184');
-    rect(246,54,14,3,'#645248');
-    rect(252,45,2,9,'#645248');
-    rect(246,38,14,8,'#d9aa54');
+    // TV against the opposite wall, centered on the sofa (x=94).
+    // Its back faces us: the screen points toward the sofa above.
+    rect(58,188,72,21,'#6f5146');
+    rect(62,188,64,14,'#ad795d');
+    rect(66,202,4,8,'#58433b');
+    rect(118,202,4,8,'#58433b');
+    rect(74,177,40,23,'#38454d');
+    rect(77,180,34,15,'#53636b');
+    rect(78,178,32,2,'#8b9ca1');
+    for(let x=81;x<108;x+=4) rect(x,183,2,6,'#34434b');
+    rect(90,191,9,5,'#38454d');
+    rect(92,196,4,6,'#38454d');
+    rect(84,201,20,2,'#38454d');
 
     // Rascador con plataformas y cuerda.
     rect(264,94,34,8,'#647d80');
@@ -620,6 +621,7 @@
   }
 
   function draw(time) {
+    if(ending) { drawFinale(time); return; }
     const index = roomAt(player.x,player.y);
     const ox = index === -1 ? -320 : (index%3)*320;
     const oy = index === -1 ? 0 : Math.floor(index/3)*224;
@@ -630,9 +632,18 @@
       }
       if (index === -1) {
         gardenPose = (gardenPose + 1 + Math.floor(Math.random()*(gardenPoses.length-1))) % gardenPoses.length;
-        message.textContent='Tobias y Harfusha te esperan en el jardín. Acércate y pulsa Saludar.';
       }
       roomName.textContent=index === -1 ? 'Jardín de casa' : rooms[index][0];
+      roomNotice.textContent = roomName.textContent;
+      roomNotice.hidden = false;
+      roomNotice.classList.remove('room-arrive');
+      void roomNotice.offsetWidth;
+      roomNotice.classList.add('room-arrive');
+      clearTimeout(roomNoticeTimer);
+      roomNoticeTimer = setTimeout(() => { roomNotice.hidden = true; }, 2600);
+      if (!introUntil) message.textContent = index === -1
+        ? 'Acércate a Tobias o Harfusha para saludarlos ♡'
+        : 'Acércate a un mueble hasta que aparezca un signo de interrogación.';
       roomMap.textContent=index === -1 ? 'Una visita a Tobias y Harfusha' : 'Habitación '+(index+1)+' de '+rooms.length;
       document.querySelector('#game-search').textContent=index === -1 ? 'Saludar ♡' : 'Buscar ♡';
     }
@@ -653,13 +664,24 @@
     places.filter(p=>p.room===index).forEach(p=>{
       if (p.room !== 4 || p.name !== 'buró') furniture(p,p.kind);
       if(p===target) {
-        const bx = Math.round(p.x+p.w/2-7);
-        const by = Math.round(p.y+p.h+4);
-        rect(bx,by,15,19,'#71344e');
-        rect(bx+1,by+1,13,17,'#fff1d6');
-        const pixels = ['01110','11011','00011','00110','00100','00000','00100'];
-        pixels.forEach((row,y) => [...row].forEach((pixel,x) => {
-          if (pixel === '1') rect(bx+3+x*2,by+2+y*2,2,2,'#71344e');
+        const bx = Math.round(p.x+p.w/2-5);
+        const by = Math.round(p.y+p.h+5);
+        const pixels = [
+          '00111100','01111110','11000011','11000011',
+          '00000111','00001110','00011100','00011000',
+          '00011000','00000000','00011000','00011000'
+        ];
+        // Tiny freestanding pink question mark, with a dark pixel outline
+        // and a shaded extrusion to the right instead of a square tile.
+        const mark = (dx,dy,color) => pixels.forEach((row,y) => [...row].forEach((pixel,x) => {
+          if(pixel === '1') rect(bx+x+dx,by+y+dy,1,1,color);
+        }));
+        for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) mark(dx+2,dy+1,'#71344e');
+        mark(2,1,'#b36686');
+        for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) mark(dx,dy,'#71344e');
+        mark(0,0,'#f0a1bd');
+        pixels.slice(0,2).forEach((row,y) => [...row].forEach((pixel,x) => {
+          if(pixel === '1') rect(bx+x,by+y,1,1,'#ffd3e1');
         }));
       }
     });
@@ -693,22 +715,89 @@
       rect(p.x-13,p.y+1,5,2,p.cat.patch);
       kitten(p.cat,p.x,p.y-2);
     });
-    const {x,y,facing}=player;
     const stride=pressed.size ? (Math.floor(steps/7)%2 ? 2:-2):0;
-    rect(x-7,y+1,14,4,'#ba8e7d');
-    rect(x-5,y-8,4,8+stride,'#654559');rect(x+1,y-8,4,8-stride,'#654559');
-    rect(x-7,y-13,14,10,'#a85d8e'); rect(x-8,y-7,16,4,'#d989ad');
-    rect(x-8,y-24,16,12,'#553747'); rect(x-5,y-21,11,9,'#f4ba99');
-    rect(x-8,y-22,6,4,'#553747'); rect(x+facing*3,y-18,2,2,'#47313d');
-    rect(x-8,y-24,4,3,'#f1b4ca');
+    drawCeci(player.x,player.y,stride);
     ctx.restore();
   }
+
+  // Ceci: white blouse and option 1's long dark hair with a pink bow.
+  function drawCeci(x,y,stride=0) {
+    rect(x-8,y+1,16,3,'#ba8e7d');
+    rect(x-5,y-6,4,7+stride,'#644b51');rect(x+2,y-6,4,7-stride,'#644b51');
+    rect(x-6,y,5,2,'#51414b');rect(x+2,y,5,2,'#51414b');
+    rect(x-8,y-25,17,20,'#513845');
+    rect(x-7,y-13,15,10,'#fffdf8');rect(x-8,y-5,17,3,'#e8e4df');
+    rect(x-9,y-12,3,6,'#fffdf8');rect(x+7,y-12,3,6,'#fffdf8');
+    rect(x-9,y-6,3,3,'#f2c3a4');rect(x+7,y-6,3,3,'#f2c3a4');
+    rect(x-5,y-22,12,10,'#f2c3a4');
+    rect(x-8,y-25,17,4,'#513845');rect(x-8,y-22,5,3,'#513845');
+    rect(x+5,y-22,4,5,'#513845');
+    rect(x-3,y-18,2,2,'#44343e');rect(x+3,y-18,2,2,'#44343e');
+    rect(x-5,y-15,2,1,'#d98f91');rect(x+5,y-15,1,1,'#d98f91');
+    rect(x,y-14,2,1,'#ad6e71');
+    rect(x+5,y-25,3,2,'#e9a5bf');rect(x+8,y-25,2,2,'#e9a5bf');
+  }
+
+  const finale = document.querySelector('#game-finale');
+  let ending = false;
+  let completed = false;
+  let completionTimer;
+  function checkCompletion() {
+    if(completed || found !== cats.length || treasures.children.length !== souvenirs.length) return;
+    completed = true;
+    // Let the last discovery have its moment before the celebration.
+    completionTimer = setTimeout(showFinale, found && discovery.classList.contains('cat-discovery') ? 4400 : 2800);
+  }
+  function showFinale() {
+    introUntil=0;
+    ending = true;
+    pressed.clear();
+    clearTimeout(discoveryTimer);
+    discovery.hidden = true;
+    roomNotice.hidden = true;
+    message.hidden = true;
+    finale.hidden = false;
+    document.querySelector('#finale-explore').focus({preventScroll:true});
+    message.textContent='¡Juego completo! Ceci, Nini y Manchas ya están juntas, con los 18 tesoros del álbum ♡';
+    discoverySound(true);
+  }
+  function drawFinale(time) {
+    rect(0,0,320,224,'#f1d5df');
+    rect(0,131,320,93,'#e1bf9f');
+    for(let y=139;y<224;y+=18) rect(0,y,320,1,'#cdab91');
+    rect(118,46,84,58,'#fff5df');rect(123,51,74,48,'#a6c5c5');
+    rect(158,51,4,48,'#fff5df');rect(123,73,74,4,'#fff5df');
+    rect(60,109,200,45,'#bb819c');rect(68,115,184,32,'#dfacc0');
+    rect(78,117,70,20,'#f6d8d7');rect(170,117,70,20,'#f6d8d7');
+    rect(78,155,164,18,'#c6a4b2');
+    ctx.save();ctx.translate(160,151);ctx.scale(2,2);drawCeci(0,0);ctx.restore();
+    cats.forEach((cat,i) => {
+      const x=i?211:105,y=151;
+      ctx.save();ctx.translate(x,y);ctx.scale(1.6,1.6);
+      rect(-10,-3,20,10,cat.fur);rect(-14,2,6,3,cat.patch);
+      kitten(cat,0,-5);rect(-8,6,5,3,cat.patch);rect(4,6,5,3,cat.patch);
+      ctx.restore();
+    });
+    const heart=(x,y,color)=>{
+      ['0110110','1111111','1111111','0111110','0011100','0001000'].forEach((row,dy)=>[...row].forEach((v,dx)=>{if(v==='1')rect(x+dx,y+dy,1,1,color)}));
+    };
+    for(let i=0;i<7;i++) {
+      const x=45+i*37,y=68+Math.round(Math.sin(time/650+i)*5);
+      heart(x,y,i%2?'#c883a2':'#fff1de');
+    }
+  }
+  document.querySelector('#finale-explore').addEventListener('click',()=>{
+    ending=false;finale.hidden=true;message.hidden=false;canvas.focus({preventScroll:true});
+  });
+  document.querySelector('#finale-replay').addEventListener('click',()=>startRound());
 
   function nearby() {
     return places.find(p=>p.room===roomAt(player.x,player.y) && !p.checked && player.x >= p.x-16 && player.x <= p.x+p.w+16 &&
       player.y >= p.y-10 && player.y <= p.y+p.h+23);
   }
 
+  const roomNotice = document.querySelector('#room-notice');
+  let roomNoticeTimer;
   const discovery = document.querySelector('#game-discovery');
   const discoveryIcon = discovery.querySelector('.discovery-icon');
   const discoveryTitle = discovery.querySelector('strong');
@@ -721,14 +810,14 @@
     'Plumita perdida': '<path fill="#aac4ba" d="M22 2h6v13h-4v6h-8v4H8V13h5V7h9z"/><path fill="#fff0dc" d="M21 8h3v7h-4v6h-4v5h-4v6H8v-8h4v-6h4v-6h5z"/>',
     'Un bigotito': '<path fill="#765144" d="M2 25h4v-5h4v-5h6v-5h14v3H17v5h-6v5H7v5H2z"/>',
     'Lazo rosa': '<path fill="#e3a2bc" d="M3 9h7v3h4V9h7v14h-7v-3h-4v3H3z"/><path fill="#fff0dc" d="M10 13h4v6h-4z"/>',
-    'Cucharita de madera': '<path fill="#dca367" d="M8 2h8v3h3v8h-5v17h-4V13H5V5h3z"/><path fill="#f6ce94" d="M9 5h6v6H9z"/>',
+    'Saquito de catnip': '<path fill="#d3a4b8" d="M9 2h14l-3 7 6 6v13H6V15l6-6z"/><path fill="#f3cbd8" d="M9 16h14v10H9z"/><path fill="#795168" d="M10 8h12v3H10z"/><path fill="#79976e" d="M15 24v-7l-4-3v5h4l5-6v6l-4 3v2z"/>',
     'Estrella de papel': '<path fill="#f2cd78" d="M14 2h4v8h8v4h6v4h-8v6h-4v8h-8v-8H8v-6H0v-4h6v-4h8z"/>',
     'Calcetín mini': '<path fill="#a9b9d3" d="M12 3h14v19h-4v4h-4v4H4v-4H1v-8h11z"/><path fill="#fff0dc" d="M12 3h14v5H12zM1 20h7v8H4v-2H1z"/>',
     'Botón de corazón': '<path fill="#e3a2bc" d="M4 4h8v4h8V4h8v4h4v12h-4v4h-4v4h-4v4h-8v-4H8v-4H4v-4H0V8h4z"/><path fill="#71344e" d="M10 13h3v3h-3zM19 13h3v3h-3z"/>',
     'Ratón de tela': '<path fill="#b3beb4" d="M5 12h18v4h4v10H3V16h2z"/><path fill="#e3a2bc" d="M5 5h8v9H5zM18 5h8v9h-8z"/><path fill="#513444" d="M9 18h3v3H9zM20 18h3v3h-3z"/><path fill="#d58ca5" d="M14 23h4v3h-4z"/>',
     'Pelota de colores': '<path fill="#e7a6be" d="M9 2h14v4h5v5h3v12h-4v5H9v-4H3V10h6z"/><path fill="#f3d386" d="M14 2h7v26h-7z"/><path fill="#a0bccb" d="M4 13h26v6H4z"/>',
     'Pescadito de juguete': '<path fill="#90b7bf" d="M7 8h13v4h5l7-8v24l-7-8h-5v4H7v-4H3V12h4z"/><path fill="#513444" d="M8 12h3v3H8z"/><path fill="#f5d68c" d="M16 8h4v16h-4z"/>',
-    'Ovillo de lana': '<path fill="#b6a2cb" d="M8 3h15v4h5v17h-5v4H8v-4H4V7h4zM23 25h4v4h5v3h-9z"/><path fill="#e4d3ed" d="M8 8h15v3H8zM8 15h15v3H8zM10 22h11v3H10z"/>',
+    'Bolita de lana': '<path fill="#b6a2cb" d="M8 3h15v4h5v17h-5v4H8v-4H4V7h4zM23 25h4v4h5v3h-9z"/><path fill="#e4d3ed" d="M8 8h15v3H8zM8 15h15v3H8zM10 22h11v3H10z"/>',
     'Pluma suave': '<path fill="#a2c2b0" d="M22 2h7v11h-4v6h-5v5h-7v-5H8v-7h5V7h5V3z"/><path fill="#fff0dc" d="M21 10h3v5h-4v5h-4v5h-4v7H8v-9h4v-5h4v-5h5z"/>',
     'Cascabel dorado': '<path fill="#edc16c" d="M11 1h10v5h5v5h4v14h-5v4H7v-4H2V11h4V6h5z"/><path fill="#fff0dc" d="M13 3h6v3h-6zM7 10h4v7H7z"/><path fill="#765144" d="M14 18h4v6h-4zM8 24h16v3H8z"/>',
     'Huellita de papel': '<path fill="#edafbc" d="M4 6h5v8H4zM12 1h5v9h-5zM21 2h5v9h-5zM27 9h5v8h-5zM10 16h12v4h5v8h-5v3H8v-3H4v-7h6z"/>',
@@ -755,7 +844,7 @@
   }
 
   function search() {
-    if(!running || last<introUntil) return;
+    if(!running || ending || last<introUntil) return;
     if (roomAt(player.x,player.y) === -1) {
       const cat=nearbyGardenCat();
       if (cat) {
@@ -783,6 +872,7 @@
         message.textContent = '¡Encontraste un tesoro! ' + place.treasure + '.';
         showDiscovery(place.treasure);
         discoverySound();
+        checkCompletion();
       } else {
         const smallFind = smallFinds[smallFindIndex % smallFinds.length];
         smallFindIndex++;
@@ -799,16 +889,19 @@
     const card=document.createElement('figure');
     const photo=document.createElement('img');
     const caption=document.createElement('figcaption');
-    photo.src=''+cat.photo;
+    photo.src='assets/gatitas/'+cat.photo;
     photo.alt=caption.textContent=cat.name;
     card.append(photo,caption);
     album.append(card);
     found++;
     count.textContent=found+' de 2 gatitas';
+    checkCompletion();
     message.textContent=found===2?'¡Encontraste a Nini y Manchas! Ahora las dos te acompañan ♡':'¡Encontraste a '+cat.name+'! Ahora te sigue. Falta su compañera.';
   }
 
   function reset() {
+    clearTimeout(completionTimer);
+    completed=false;ending=false;finale.hidden=true;message.hidden=false;
     clearTimeout(discoveryTimer);
     discovery.hidden = true;
     smallFindIndex = 0;
@@ -840,7 +933,7 @@
   }
 
   function move(dx,dy) {
-    if(!running || last<introUntil) return;
+    if(!running || ending || last<introUntil) return;
     const x=player.x+dx,y=player.y+dy;
     if(x < -312 || x >= 956 || y < 4 || y >= 444) return;
     // The only garden connection is the living room's left doorway.
@@ -854,6 +947,7 @@
       const localX=x%320, localY=y%224;
       if ((localX<12||localX>308) && (localY<118||localY>154)) return;
       if ((localY<13||localY>212) && (localX<146||localX>174)) return;
+      if(roomAt(x,y)===0 && x+5>58 && x-5<130 && y>177 && y-5<210) return;
       if(places.some(p=>x+5>p.x&&x-5<p.x+p.w&&y>p.y&&y-5<p.y+p.h)) return;
     }
     player.x=x;player.y=y;
@@ -875,7 +969,7 @@
       introUntil=0;
       message.textContent='¡Se escondieron! Busca dentro de casa. Por la puerta izquierda de la sala puedes visitar el jardín.';
     }
-    if(running && !introUntil && time-lastMeow>5600){
+    if(running && !ending && !introUntil && time-lastMeow>5600){
       lastMeow=time;
       const hidden=hiding.filter(p=>!p.checked);
       if(hidden.length){
@@ -931,9 +1025,3 @@
     frame(time);
   });
 })();
-
-
-
-
-
-

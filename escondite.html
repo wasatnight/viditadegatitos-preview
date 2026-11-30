@@ -1,11 +1,61 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escondite con Nini y Manchas</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="natural.css"><link rel="stylesheet" href="escondite.css?v=gatitos-espacio-15"><script defer src="escondite.js?v=gatitos-espacio-15"></script></head>
-<body><main class="wrap game">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escondite con Nini y Manchas</title>
+<link rel="stylesheet" href="diario.css?v=1">
+<link rel="stylesheet" href="escondite.css?v=franja-transparente-25">
+<script defer src="escondite.js?v=mensajes-arriba-24">
+</script>
+<link rel="stylesheet" href="juego-diario.css?v=1">
+<script defer src="game-ui.js">
+</script>
+</head>
+<body>
+<main class="wrap game">
 <a class="text-button" href="./#rincon-juego">← Volver a Viditadegatitos</a>
-<header><span class="eyebrow">UN RINCONCITO PARA JUGAR</span><h1>¿Dónde se metieron <em>Nini y Manchas?</em></h1><p>Explora las seis habitaciones. Acércate a un mueble y pulsa Buscar. Sigue las pistas para encontrar sus escondites. Al encontrarlas te seguirán. Por la puerta izquierda de la sala puedes visitar el jardín de Tobias y Harfusha.</p></header>
-<div class="game-layout"><section aria-label="La casa de los escondites">
-<div class="game-room-bar"><strong id="room-name">Sala</strong><span id="room-map"></span><button id="game-sound" type="button" aria-pressed="false">Activar música</button></div>
-<div class="game-screen"><canvas id="pixel-house" width="320" height="224" aria-label="Casa pixel art. Usa flechas para caminar y espacio para buscar." tabindex="0"></canvas><div id="game-discovery" class="game-discovery" role="status" hidden><span class="discovery-icon"></span><strong></strong></div></div>
+<header>
+<span class="eyebrow">UN RINCONCITO PARA JUGAR</span>
+<h1>¿Dónde se metieron <em>Nini y Manchas?</em>
+</h1>
+<p>Explora las seis habitaciones. Acércate a un mueble y pulsa Buscar. Sigue las pistas para encontrar sus escondites. Al encontrarlas te seguirán. Por la puerta izquierda de la sala puedes visitar el jardín de Tobias y Harfusha.</p>
+</header>
+<div class="game-layout">
+<section aria-label="La casa de los escondites">
+<div class="game-room-bar">
+<strong id="room-name">Sala</strong>
+<span id="room-map">
+</span>
+<button id="game-sound" type="button" aria-pressed="false">Activar música</button>
+</div>
+<div class="game-screen">
+<p id="game-status" class="game-hint" role="status">Acércate a un mueble hasta que aparezca un signo de interrogación.</p>
+<div id="room-notice" class="room-notice" role="status" hidden>
+</div>
+<canvas id="pixel-house" width="320" height="224" aria-label="Casa pixel art. Usa flechas para caminar y espacio para buscar." tabindex="0">
+</canvas>
+<section id="game-finale" class="game-finale" aria-labelledby="finale-title" hidden>
+<div class="finale-heading">
+<span>UNA CASITA LLENA DE RECUERDOS</span>
+<h2 id="finale-title">¡Juego completo!</h2>
+<p>Ceci, Nini y Manchas, juntas de nuevo ♡</p>
+</div>
+<div class="finale-bottom">
+<p>Dos gatitas, 18 tesoros y una vidita de amor.</p>
+<div>
+<button id="finale-explore" type="button">Seguir en casa ♡</button>
+<button id="finale-replay" type="button">Volver a jugar</button>
+</div>
+</div>
+</section>
+<div id="game-discovery" class="game-discovery" role="status" hidden>
+<span class="discovery-icon">
+</span>
+<strong>
+</strong>
+</div>
+</div>
 <p class="game-keys">Flechas o WASD para caminar · Espacio para buscar o saludar</p>
 <div class="game-pad" aria-label="Controles táctiles">
 <button data-move="up" aria-label="Arriba">↑</button>
@@ -14,7 +64,19 @@
 <button data-move="right" aria-label="Derecha">→</button>
 <button id="game-search">Buscar ♡</button>
 </div>
-<p id="game-status" role="status">Las dos se escondieron en la casa. Busca los destellos junto a los muebles.</p>
 </section>
-<aside class="game-album" aria-label="Álbum del juego"><span class="eyebrow">TU ÁLBUM</span><h2 id="game-count">0 de 2 gatitas</h2><div id="game-photos"></div><h3>Mis tesoros</h3><p id="treasure-count">0 de 18 encontrados</p><ul id="game-treasures"></ul><button id="game-reset" class="button primary" type="button">Volver a jugar</button></aside></div>
-</main></body></html>
+<aside class="game-album" aria-label="Álbum del juego">
+<span class="eyebrow">TU ÁLBUM</span>
+<h2 id="game-count">0 de 2 gatitas</h2>
+<div id="game-photos">
+</div>
+<h3>Mis tesoros</h3>
+<p id="treasure-count">0 de 18 encontrados</p>
+<ul id="game-treasures">
+</ul>
+<button id="game-reset" class="button primary" type="button">Volver a jugar</button>
+</aside>
+</div>
+</main>
+</body>
+</html>

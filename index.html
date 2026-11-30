@@ -1,55 +1,254 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8e5df"><meta name="description" content="Viditadegatitos: el diario de una mamá gatuna. Guías para recibir, cuidar y alimentar a tu gatito, y el álbum de Nini y Manchas."><title>Viditadegatitos · El diario de una mamá gatuna</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="natural.css?v=control-alineado-22"><script defer src="home.js?v=control-alineado-22"></script><script defer src="natural.js?v=control-alineado-22"></script></head>
-<body><a class="skip" href="#blog">Ir al diario</a><div class="reading-line" aria-hidden="true"><span></span></div>
-<header class="header"><a class="brand" href="#inicio" aria-label="Viditadegatitos, inicio"><img src="favicon.svg" width="35" height="35" alt=""><span>Vidita<span class="brand-rest">degatitos</span><small>EL DIARIO DE UNA MAMÁ GATUNA</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menú ☰</button><nav id="navigation" aria-label="Principal"><a href="#nosotras">Las protagonistas</a><a href="#blog">Las guías</a><a href="#comunidad">Entre bigotes</a><a href="#rincon-juego">Jugar</a></nav></header>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1cbd4">
+<meta name="description" content="Viditadegatitos, el diario de una mamá gatuna. Conoce a Nini y Manchas, lee sus guías y explora su casita en un juego de 8 bits.">
+<title>Viditadegatitos · El diario de una mamá gatuna</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fredoka-medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="diario.css?v=7">
+<script defer src="assets/vendor/gsap.min.js">
+</script>
+<script defer src="assets/vendor/ScrollTrigger.min.js">
+</script>
+<script defer src="assets/vendor/Flip.min.js">
+</script>
+<script defer src="home.js?v=7">
+</script>
+<script defer src="diario.js?v=6">
+</script>
+
+<link rel="stylesheet" href="cierre.css?v=1"></head>
+<body>
+<a class="skip" href="#blog">Ir al diario</a>
+<div class="reading-line" aria-hidden="true">
+<span>
+</span>
+</div>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-paw" viewBox="0 0 32 32">
+<g fill="currentColor" stroke="none">
+<ellipse cx="7" cy="11" rx="3.5" ry="4.5" transform="rotate(-25 7 11)"/>
+<ellipse cx="13" cy="6" rx="3" ry="4"/>
+<ellipse cx="21" cy="7" rx="3" ry="4"/>
+<ellipse cx="26" cy="13" rx="3" ry="4" transform="rotate(25 26 13)"/>
+<path d="M16 14c-4 0-4 4-8 8s0 8 5 5c2-1 3-1 5 0 5 3 10-1 6-5s-4-8-8-8z"/>
+</g>
+</symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24">
+<path d="M4 12h15m-6-6 6 6-6 6"/>
+</symbol>
+<symbol id="i-heart" viewBox="0 0 24 24">
+<path d="M12 20S3 15 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 12-9 12z"/>
+</symbol>
+<symbol id="i-play" viewBox="0 0 24 24">
+<path d="m9 5 11 7-11 7z"/>
+</symbol>
+<symbol id="i-book" viewBox="0 0 24 24">
+<path d="M12 5v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2z"/>
+</symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="17" rx="2"/><path d="M2 7v15h15M5 15l5-5 5 5 3-3 3 3"/><circle cx="16" cy="8" r="1"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24">
+<path d="M4 7h16M4 12h16M4 17h16"/>
+</symbol>
+<symbol id="i-close" viewBox="0 0 24 24">
+<path d="m6 6 12 12M18 6 6 18"/>
+</symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24">
+<path d="m5 9-3 10h20L19 9zM8 13c3 2 5 2 8 0M7 5V3m5 2V2m5 3V3"/>
+</symbol>
+</defs>
+</svg>
+<header class="header home-header wrap">
+<a class="brand" href="#inicio" aria-label="Viditadegatitos, inicio">
+<img src="assets/favicon.svg" width="42" height="42" alt="">
+<span>Vidita de Gatitos<small>El diario de una mamá gatuna</small>
+</span>
+</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menú <svg class="icon" aria-hidden="true">
+<use href="#i-menu"/>
+</svg>
+</button>
+<nav id="navigation" aria-label="Principal">
+<a href="#nosotras">La familia</a>
+<a href="#blog">El diario</a>
+<a href="#carrete">El carrete</a>
+<a href="#comunidad">Entre bigotes</a>
+<a class="nav-play" href="escondite.html">Jugar <svg class="icon" aria-hidden="true">
+<use href="#i-paw"/>
+</svg>
+</a>
+</nav>
+</header>
 <main id="inicio">
-<section class="natural-hero illustrated-hero" aria-labelledby="hero-title">
-<div class="hero-art"><img src="portada-prismatica.webp" alt="Ilustración prismática de Nini y un gatito crema frente a una mariposa luminosa" width="1672" height="941" fetchpriority="high"></div>
-<div class="natural-hero-content wrap">
-<h1 id="hero-title"><span class="line-mask"><span>La vida es mejor</span></span><span class="line-mask"><span>con <em>bigotes.</em></span></span></h1>
-<p>Cuidados, pequeñas travesuras y esos momentos<br>que hacen de una casa un hogar.</p>
-<div class="hero-actions"><a class="button primary" href="#blog">Leer las guías <span>♡</span></a></div>
+<figure class="opening-illustration">
+<img src="assets/portada-prismatica.webp" alt="Nini y Manchas ilustradas en tonos vino y rosa, frente a una mariposa luminosa" width="1672" height="941" fetchpriority="high">
+</figure>
+<section class="diary-hero has-family-grid" aria-labelledby="hero-title">
+<div class="hero-papers" aria-hidden="true">
+</div>
+<div class="hero-center">
+<h1 id="hero-title">La vida es mejor<br>con <span>bigotes.</span>
+</h1>
+<p class="hero-description">Cuidados, pequeñas travesuras y esos momentos <br>que hacen de una casa un hogar.</p>
+<div class="hero-actions">
+<a class="button primary" href="#blog">Abrir el diario <svg class="icon" aria-hidden="true">
+<use href="#i-book"/>
+</svg>
+</a>
+<a class="hero-game-link" href="escondite.html">Una pausa para jugar <svg class="icon" aria-hidden="true">
+<use href="#i-arrow"/>
+</svg>
+</a>
+</div>
+</div>
+<div class="hero-family" aria-label="Nini, Manchas, Harfusha y Tobías">
+<button class="polaroid family-portrait" data-photo="assets/gatitas/presentacion-nini.webp" data-caption="Nini" aria-label="Ampliar foto de Nini">
+<span class="tape" aria-hidden="true"></span>
+<img src="assets/gatitas/presentacion-nini.webp" alt="Retrato de Nini" width="960" height="1280" loading="lazy">
+<span class="polaroid-caption">Nini<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+</button>
+<button class="polaroid family-portrait" data-photo="assets/gatitas/presentacion-manchas.webp" data-caption="Manchas" aria-label="Ampliar foto de Manchas">
+<span class="tape" aria-hidden="true"></span>
+<img src="assets/gatitas/presentacion-manchas.webp" alt="Retrato de Manchas" width="960" height="1280" loading="lazy">
+<span class="polaroid-caption">Manchas<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+</button>
+<button class="polaroid family-portrait" data-photo="assets/gatitas/presentacion-harfusha.webp" data-caption="Harfusha" aria-label="Ampliar foto de Harfusha">
+<span class="tape" aria-hidden="true"></span>
+<img src="assets/gatitas/presentacion-harfusha.webp" alt="Retrato de Harfusha" width="960" height="1280" loading="lazy">
+<span class="polaroid-caption">Harfusha<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+</button>
+<button class="polaroid family-portrait" data-photo="assets/gatitas/presentacion-tobias.webp" data-caption="Tobías" aria-label="Ampliar foto de Tobías">
+<span class="tape" aria-hidden="true"></span>
+<img src="assets/gatitas/presentacion-tobias.webp" alt="Retrato de Tobías" width="960" height="1280" loading="lazy">
+<span class="polaroid-caption">Tobías<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+</button>
+</div>
+<svg class="yarn-line" viewBox="0 0 1200 600" aria-hidden="true">
+<path d="M-25 434C65 360 144 539 272 490S336 406 300 442 406 572 499 517M855 116C973 11 1158 94 1096 163S970 105 1038 98 1238 251 1239 310"/>
+</svg>
+<a class="hero-next" href="#nosotras">Conoce a mi familia <svg class="icon" aria-hidden="true">
+<use href="#i-paw"/>
+</svg>
+</a>
+</section>
+<section class="section wrap meet-section" id="nosotras">
+<div class="meet-copy reveal">
+<h2>Nini y Manchas.<br>Una <em>vidita juntas.</em>
+</h2>
+<p>Este bonito rincón comienza con mis primeras gatitas, Nini y Manchas, y con su manera de estar siempre a mi lado en cada pequeño momento.</p>
+<p>Aquí caben las fotos desenfocadas, los pelos en la ropa y todo lo que vamos aprendiendo al compartir la casa con ellas.</p>
+<p>Soy fan de tener mil y una fotos de ellas, y ni así me basta. Siempre quiero guardar más recuerdos de las dos.</p>
+<a href="#carrete" class="text-button">Ver el carrete</a>
+</div>
+<div class="meet-photos">
+<button class="polaroid meet-nini" data-photo="assets/gatitas/nini-dormida.webp" data-caption="Nini">
+<span class="tape" aria-hidden="true">
+</span>
+<img src="assets/gatitas/nini-dormida.webp" alt="Nini dormida sobre una manta" loading="lazy">
+<span class="polaroid-caption">Nini</span>
+</button>
+<button class="polaroid meet-manchas" data-photo="assets/gatitas/manchas-primer-plano.webp" data-caption="Manchas">
+<span class="tape" aria-hidden="true">
+</span>
+<img src="assets/gatitas/manchas-primer-plano.webp" alt="Primer plano de Manchas con los ojos abiertos" loading="lazy">
+<span class="polaroid-caption">Manchas</span>
+</button>
+<button class="polaroid meet-extra meet-extra-nini" data-photo="assets/gatitas/nini-rascador.webp" data-caption="Nini">
+<span class="tape" aria-hidden="true">
+</span>
+<img src="assets/gatitas/nini-rascador.webp" alt="Nini bostezando en su rascador" loading="lazy">
+<span class="polaroid-caption">Nini</span>
+</button>
+<button class="polaroid meet-extra meet-extra-manchas" data-photo="assets/gatitas/manchas-recostada.webp" data-caption="Manchas">
+<span class="tape" aria-hidden="true">
+</span>
+<img src="assets/gatitas/manchas-recostada.webp" alt="Manchas recostada junto a una manta" loading="lazy">
+<span class="polaroid-caption">Manchas</span>
+</button>
 </div>
 </section>
-<section class="section wrap meet-section" id="nosotras"><div class="meet-copy reveal"><span class="eyebrow">LAS QUE COMENZARON ESTA HISTORIA</span><h2>Nini y Manchas.<br>Una <em>vidita juntas.</em></h2><p>Este bonito rincón comienza con mis primeras gatitas, Nini y Manchas, y con su manera de estar siempre a mi lado en cada pequeño momento.</p><p>Aquí caben las fotos desenfocadas, los pelos en la ropa y todo lo que vamos aprendiendo al compartir la casa con ellas.</p><p>Soy fan de tener mil y una fotos de ellas, y ni así me basta. Siempre quiero guardar más recuerdos de las dos.</p><a href="#carrete" class="text-button">Ver el carrete</a></div><div class="meet-photos"><div class="meet-paw-trail" aria-hidden="true" inert></div><button class="polaroid meet-nini" data-photo="nini-dormida.png" data-caption="Nini"><span class="tape" aria-hidden="true"></span><img src="nini-dormida.png" alt="Nini dormida sobre una manta" loading="lazy"><span class="polaroid-caption">Nini</span></button><button class="polaroid meet-manchas" data-photo="manchas-primer-plano.png" data-caption="Manchas"><span class="tape" aria-hidden="true"></span><img src="manchas-primer-plano.png" alt="Primer plano de Manchas con los ojos abiertos" loading="lazy"><span class="polaroid-caption">Manchas</span></button><button class="polaroid meet-extra meet-extra-nini" data-photo="nini-rascador.png" data-caption="Nini"><span class="tape" aria-hidden="true"></span><img src="nini-rascador.png" alt="Nini bostezando en su rascador" loading="lazy"><span class="polaroid-caption">Nini</span></button><button class="polaroid meet-extra meet-extra-manchas" data-photo="manchas-recostada.png" data-caption="Manchas"><span class="tape" aria-hidden="true"></span><img src="manchas-recostada.png" alt="Manchas recostada junto a una manta" loading="lazy"><span class="polaroid-caption">Manchas</span></button></div></section>
-<section class="section welcome wrap" id="blog" aria-labelledby="guide-heading"><div class="section-heading reveal"><div><span class="eyebrow">HAZTE UN LUGARCITO</span><h2 id="guide-heading">¿Tienes 5 minutos<br><em>de lectura?</em></h2></div></div><div class="door-grid"><a class="door reveal" href="primeros-dias.html" target="_blank" rel="noopener"><svg class="door-cat" viewBox="0 0 400 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="door-cat-face" d="M 10,86 Q 10,61 22,48 Q 17,20 23,3 Q 49,6 79,35 Q 104,27 143,27 H 257 Q 296,27 321,35 Q 351,6 377,3 Q 383,20 378,48 Q 390,61 390,86 V 289 C 390,344 354,377 200,377 C 46,377 10,344 10,289 Z"/><path class="door-cat-whiskers" d="M 10,232 L 1,226 M 10,246 L 1,249 M 390,232 L 399,226 M 390,246 L 399,249"/></svg><span class="door-number">EL PRIMER DÍA</span><span class="door-symbol" aria-hidden="true">♡</span><h3>Un michi llegó a mi vida</h3><p>Prepara su rincón y deja que te conozca a su ritmo.</p><span class="door-action">Leer la guía <span aria-hidden="true">＋</span></span><span class="new-tab-note">Abre en otra pestaña</span></a><a class="door reveal" href="primeros-cuidados.html" target="_blank" rel="noopener"><svg class="door-cat" viewBox="0 0 400 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="door-cat-face" d="M 10,86 Q 10,61 22,48 Q 17,20 23,3 Q 49,6 79,35 Q 104,27 143,27 H 257 Q 296,27 321,35 Q 351,6 377,3 Q 383,20 378,48 Q 390,61 390,86 V 289 C 390,344 354,377 200,377 C 46,377 10,344 10,289 Z"/><path class="door-cat-whiskers" d="M 10,232 L 1,226 M 10,246 L 1,249 M 390,232 L 399,226 M 390,246 L 399,249"/></svg><span class="door-number">SUS PRIMEROS CUIDADOS</span><span class="door-symbol" aria-hidden="true">✳</span><h3>Su primera visita al vet</h3><p>Qué llevar a la consulta, qué preguntar y cuándo buscar ayuda.</p><span class="door-action">Leer la guía <span aria-hidden="true">＋</span></span><span class="new-tab-note">Abre en otra pestaña</span></a><a class="door reveal" href="alimentacion.html" target="_blank" rel="noopener"><svg class="door-cat" viewBox="0 0 400 380" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="door-cat-face" d="M 10,86 Q 10,61 22,48 Q 17,20 23,3 Q 49,6 79,35 Q 104,27 143,27 H 257 Q 296,27 321,35 Q 351,6 377,3 Q 383,20 378,48 Q 390,61 390,86 V 289 C 390,344 354,377 200,377 C 46,377 10,344 10,289 Z"/><path class="door-cat-whiskers" d="M 10,232 L 1,226 M 10,246 L 1,249 M 390,232 L 399,226 M 390,246 L 399,249"/></svg><span class="door-number">A SU PLATITO</span><span class="door-symbol" aria-hidden="true">❀</span><h3>¿Qué le doy de comer?</h3><p>Elige su alimento y arma una rutina de comidas.</p><span class="door-action">Leer la guía <span aria-hidden="true">＋</span></span><span class="new-tab-note">Abre en otra pestaña</span></a></div></section>
-
-<section class="section film-section" id="carrete" aria-label="Más recuerdos de las gatitas"><div class="film-heading wrap"><span class="eyebrow">LO BONITO DE LO COTIDIANO</span><span class="handwritten">desliza, hay más recuerdos…</span><div class="film-buttons"><button id="film-prev" aria-label="Recuerdos anteriores"><svg class="paw-arrow paw-left" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="currentColor"><ellipse cx="6.7" cy="12.2" rx="3.2" ry="4.2" transform="rotate(-28 6.7 12.2)"/><ellipse cx="12.2" cy="6.8" rx="3.2" ry="4.2" transform="rotate(-10 12.2 6.8)"/><ellipse cx="20" cy="6.8" rx="3.2" ry="4.2" transform="rotate(10 20 6.8)"/><ellipse cx="25.4" cy="12.2" rx="3.2" ry="4.2" transform="rotate(28 25.4 12.2)"/><path d="M16 14.5c-4.4 0-5.6 4.1-8.1 7.1-2.8 3.3-1.1 7.3 2.8 7.3 2.2 0 3.4-1.3 5.3-1.3s3.1 1.3 5.3 1.3c3.9 0 5.6-4 2.8-7.3-2.5-3-3.7-7.1-8.1-7.1z"/></svg></button><button id="film-next" aria-label="Más recuerdos"><svg class="paw-arrow paw-right" viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="currentColor"><ellipse cx="6.7" cy="12.2" rx="3.2" ry="4.2" transform="rotate(-28 6.7 12.2)"/><ellipse cx="12.2" cy="6.8" rx="3.2" ry="4.2" transform="rotate(-10 12.2 6.8)"/><ellipse cx="20" cy="6.8" rx="3.2" ry="4.2" transform="rotate(10 20 6.8)"/><ellipse cx="25.4" cy="12.2" rx="3.2" ry="4.2" transform="rotate(28 25.4 12.2)"/><path d="M16 14.5c-4.4 0-5.6 4.1-8.1 7.1-2.8 3.3-1.1 7.3 2.8 7.3 2.2 0 3.4-1.3 5.3-1.3s3.1 1.3 5.3 1.3c3.9 0 5.6-4 2.8-7.3-2.5-3-3.7-7.1-8.1-7.1z"/></svg></button></div></div><div class="film-strip" id="film-strip" tabindex="0" aria-label="Carrusel de polaroids"></div></section>
-<section class="video-section section" id="videos"><div class="wrap video-layout"><div class="video-copy reveal"><span class="eyebrow">PRÓXIMOS CAPÍTULOS / EN MOVIMIENTO</span><h2>Hay momentos<br>que <em>se tienen que ver.</em></h2><p>Sus siestas ya tienen fotos. Sus ocurrencias también tendrán video.</p><label class="button primary" for="video-file">Probar un video de mis gatitas <span>▷</span></label><input hidden type="file" id="video-file" accept="video/mp4,video/webm,video/ogg"><p class="quiet" id="video-status" role="status">Tu prueba se queda aquí; no se sube a internet.</p></div><div class="video-polaroid reveal"><span class="tape" aria-hidden="true"></span><div class="video-frame" id="video-preview"><img src="foto-13.jpg" alt="Manchas descansando en casa junto a una prenda navideña" loading="lazy"><span class="video-label">AQUÍ EMPIEZA EL VIDEODIARIO</span></div><span class="handwritten video-caption">escenas de una vidita con gatitos</span></div></div></section>
-<section class="game-promotion wrap reveal" id="rincon-juego" aria-labelledby="game-promo-title">
-<div class="game-paw">
-<svg class="game-controller-shape" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-<path class="controller-ears" d="M48 91L57 14Q61 2 73 8L132 48M268 48L327 8Q339 2 343 14L352 91"/>
-<path class="controller-body" d="M94 49Q200 22 306 49C363 64 377 146 385 238L396 513Q400 565 370 579Q349 590 329 557L283 497Q270 481 247 481H153Q130 481 117 497L71 557Q51 590 30 579Q0 565 4 513L15 238C23 146 37 64 94 49Z"/>
-<path class="controller-panel" d="M89 80Q200 53 311 80Q344 89 351 140L363 377Q366 421 332 430H68Q34 421 37 377L49 140Q56 89 89 80Z"/>
-
-</svg>
-<div class="controller-details" aria-hidden="true">
-<svg class="controller-pad-detail" viewBox="0 0 64 64" focusable="false"><path d="M23 5H41V23H59V41H41V59H23V41H5V23H23Z"/></svg>
-<svg class="controller-lights-detail" viewBox="0 0 24 8" focusable="false"><circle cx="6" cy="4" r="3"/><circle cx="18" cy="4" r="3"/></svg>
-<svg class="controller-buttons-detail" viewBox="0 0 64 64" focusable="false"><circle cx="32" cy="11" r="9"/><circle cx="53" cy="32" r="9"/><circle cx="11" cy="32" r="9"/><circle cx="32" cy="53" r="9"/></svg>
+<section class="section diary-guides guides-preview" id="blog">
+<div class="wrap">
+<div class="section-heading">
+<h2>¿Tienes 5 minutos<br>
+<em>de lectura?</em>
+</h2>
+<p>Hazte un lugarcito.</p>
 </div>
-<svg class="game-paw-shape" viewBox="0 0 720 640" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-<g fill="currentColor">
-<ellipse cx="105" cy="222" rx="58" ry="87" transform="rotate(-29 105 222)"/>
-<ellipse cx="262" cy="116" rx="65" ry="94" transform="rotate(-10 262 116)"/>
-<ellipse cx="458" cy="116" rx="65" ry="94" transform="rotate(10 458 116)"/>
-<ellipse cx="615" cy="222" rx="58" ry="87" transform="rotate(29 615 222)"/>
-<path d="M360 230C272 230 246 270 194 308C129 355 87 417 107 497C127 580 216 619 292 607C334 601 348 592 360 592C372 592 386 601 428 607C504 619 593 580 613 497C633 417 591 355 526 308C474 270 448 230 360 230Z"/>
-</g></svg>
-<span class="game-paw-spark game-paw-spark-one" aria-hidden="true">✦</span>
-<span class="game-paw-spark game-paw-spark-two" aria-hidden="true">✧</span>
-<div class="game-paw-copy">
-<span class="game-promo-label">UNA PAUSA PARA JUGAR</span>
-<h2 id="game-promo-title"><span class="game-title-desktop">¿Dónde se metieron<br>Nini y Manchas?</span><span class="game-title-mobile">Encuentra a<br>Nini y Manchas</span></h2>
+<a class="guides-invitation" href="guias-y-blogs.html"><span class="invitation-book" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span><span>Conoce todas nuestras<br>guías y blogs</span><svg class="icon invitation-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+</section>
+<section class="section film-section gallery-preview" id="carrete" aria-labelledby="film-title"><div class="wrap"><div class="section-heading"><h2 id="film-title">Mil fotos.<br><em>Y ganas de otra.</em></h2><p>Un álbum lleno de bigotes.</p></div><a class="guides-invitation gallery-invitation" href="galeria.html"><span class="invitation-book" aria-hidden="true"><svg class="icon"><use href="#i-photos"/></svg></span><span>Abre nuestra galería<br>de pequeños recuerdos</span><svg class="icon invitation-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
+<section class="section video-section videos-preview" id="videos"><div class="wrap"><div class="section-heading"><h2>Hay momentos<br>que <em>se tienen que ver.</em></h2><p>Un ratito de sus vidas.</p></div><a class="guides-invitation video-invitation" href="videodiario.html"><span class="invitation-book" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span><span>Entra a nuestro<br>videodiario</span><svg class="icon invitation-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
+<section class="section game-promotion" id="rincon-juego" aria-labelledby="game-promo-title">
+<div class="wrap game-invitation">
+<div class="game-invitation-copy">
+<h2 id="game-promo-title">¿Dónde se metieron<br>
+<em>Nini y Manchas?</em>
+</h2>
 <p>Recorre su casita, sigue las pistas y encuentra a las dos.</p>
-<a class="button game-promo-button" href="escondite.html"><span class="game-button-desktop">Jugar al escondite <span aria-hidden="true">↗</span></span><span class="game-button-mobile"><span aria-hidden="true">▶</span> JUGAR</span></a>
-<span class="game-promo-detail">Una pequeña aventura en 8 bits</span>
-</div></div></section>
-<section class="section wrap community" id="comunidad"><div class="community-intro reveal"><span class="eyebrow">ENTRE BIGOTES</span><h2>En tu casa seguro<br>también <em>pasa.</em></h2><p>La silla que ya no es tuya. La caja que no puedes tirar. El carrete lleno de la misma carita. Cuéntanos eso tan de tu michi.</p><span class="handwritten">aquí nos entendemos ♡</span></div><div class="comment-area reveal"><h3 class="community-subtitle">Historias de sus gatitos</h3><p>El rincón de historias abrirá cuando esté lista la versión completa.</p></div></section>
+<a class="button cream" href="escondite.html">Jugar al escondite <svg class="icon" aria-hidden="true">
+<use href="#i-play"/>
+</svg>
+</a>
+<span class="game-detail">Una pequeña aventura en 8 bits</span>
+</div>
+<a href="escondite.html" class="game-postcard" aria-label="Entrar al juego de Nini y Manchas">
+<span class="game-window-bar">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<span>La casita de Ceci</span>
+</span>
+<img src="assets/game-preview.webp" alt="La sala del juego en pixel art con Ceci, Nini y Manchas" width="960" height="672" loading="lazy">
+<span class="game-start">Entrar a la casita <svg class="icon" aria-hidden="true">
+<use href="#i-arrow"/>
+</svg>
+</span>
+</a>
+</div>
+</section>
+<section class="section wrap community" id="comunidad">
+<div class="community-intro reveal">
+<h2>En tu casa seguro<br>también <em>pasa.</em>
+</h2>
+<p>La silla que ya no es tuya. La caja que no puedes tirar. El carrete lleno de la misma carita. Cuéntanos eso tan de tu michi.</p>
+</div>
+<div class="comment-area"><h3 class="community-subtitle">Historias de sus gatitos</h3><p>El rincón de historias abrirá cuando esté lista la versión completa.</p></div>
+</section>
 </main>
-<footer><div class="footer-top wrap"><a class="brand" href="#inicio"><img src="favicon.svg" width="35" height="35" alt=""><span>Vidita<span class="brand-rest">degatitos</span><small>HECHO EN CASA, ENTRE NINI Y MANCHAS</small></span></a><p>Un poquito de caos.<br>Mucho amor gatuno.</p><a href="#inicio">Volver al comienzo ↑</a></div><div class="footer-bottom wrap"><span>Viditadegatitos · Vista previa pública</span><button class="text-button" id="credits">Sobre las fotos</button><button class="text-button" id="motion-toggle" aria-pressed="true">Pausar movimiento</button></div></footer>
-<dialog id="reader" aria-label="Lectura del diario"><button class="close-dialog" aria-label="Cerrar artículo">×</button><div id="reader-content"></div></dialog><dialog id="lightbox" aria-label="Fotografía ampliada"><button class="close-dialog" aria-label="Cerrar fotografía">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption" class="handwritten"></p></dialog><dialog id="journey" aria-labelledby="journey-title"><button class="close-dialog" aria-label="Cerrar recorrido">×</button><div id="journey-content"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
-</body></html>
-
-
+<footer class="diary-closing"><div class="closing-inner wrap"><div class="closing-family" aria-label="Nuestra familia"><img src="assets/gatitas/presentacion-nini.webp" alt="Nini" width="64" height="64" loading="lazy"><img src="assets/gatitas/presentacion-manchas.webp" alt="Manchas" width="64" height="64" loading="lazy"><img src="assets/gatitas/presentacion-harfusha.webp" alt="Harfusha" width="64" height="64" loading="lazy"><img src="assets/gatitas/presentacion-tobias.webp" alt="Tobías" width="64" height="64" loading="lazy"></div><h2>Siempre queda<br><em>otro recuerdo.</em></h2><p class="closing-description">Entre lecturas, fotos y pequeñas ocurrencias, <br>qué bonito compartir esta vidita contigo.</p><nav class="closing-navigation" aria-label="Sigue explorando"><a class="closing-link" href="guias-y-blogs.html">Un ratito de lectura<svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></a><a class="closing-link" href="galeria.html">Abrir el álbum<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></a><a class="closing-link" href="videodiario.html">Ver el videodiario<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></nav><a class="closing-home" href="index.html">Volver a nuestra casita <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="footer-bottom wrap">
+<span>El diario de una mamá gatuna</span>
+<div>
+<button class="text-button" id="credits">Sobre las fotos</button>
+<button class="text-button" id="motion-toggle" aria-pressed="true">Pausar movimiento</button>
+</div>
+</div>
+</footer>
+<dialog id="reader" aria-label="Lectura del diario">
+<button class="close-dialog" aria-label="Cerrar artículo">×</button>
+<div id="reader-content">
+</div>
+</dialog>
+<dialog id="lightbox" aria-label="Fotografía ampliada">
+<button class="close-dialog" aria-label="Cerrar fotografía">×</button>
+<img id="lightbox-image" alt="">
+<p id="lightbox-caption" class="handwritten">
+</p>
+</dialog>
+<dialog id="journey" aria-labelledby="journey-title">
+<button class="close-dialog" aria-label="Cerrar recorrido">×</button>
+<div id="journey-content">
+</div>
+</dialog>
+<div id="toast" role="status" aria-live="polite">
+</div>
+</body>
+</html>
