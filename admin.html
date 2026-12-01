@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mi diario · Vidita de Gatitos</title>
+<link rel="stylesheet" href="diario.css?v=acciones-3"><link rel="stylesheet" href="guias/guia.css"><link rel="stylesheet" href="lecturas.css"><link rel="stylesheet" href="article-media.css"><link rel="stylesheet" href="admin.css?v=bloques-1"><script type="module" src="admin.js?v=sesion-1"></script></head>
+<body><header class="admin-header"><a class="brand" href="index.html"><img src="assets/favicon.svg" width="40" height="40" alt="">Vidita de Gatitos</a><button class="text-button" id="logout" hidden>Cerrar sesión</button></header>
+<main class="admin-main"><h1>Mi diario</h1>
+<p id="admin-status" role="status"></p>
+<form id="login" class="admin-box" hidden><h2>Entrar al panel</h2><label for="username">Usuario</label><input id="username" name="username" type="text" autocomplete="username" required><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required><button class="button primary">Iniciar sesión</button></form>
+<div id="workspace" hidden><nav class="admin-tabs" aria-label="Áreas de gestión"><button type="button" data-tab="stories" aria-pressed="true">Comentarios</button><button type="button" data-tab="guide" aria-pressed="false">Guías y blogs</button><button type="button" data-tab="photo" aria-pressed="false">Fotos</button></nav>
+<section class="admin-box"><div class="admin-toolbar"><h2 id="section-title">Comentarios</h2><button type="button" id="new-entry" class="button primary" hidden>Nueva publicación</button></div>
+<form id="editor" hidden><label for="entry-title">Título</label><input name="title" id="entry-title" maxlength="120" required><label for="category" id="category-label">Tema o gatito</label><input name="category" id="category" maxlength="60" list="cat-names"><datalist id="cat-names"><option value="Nini"><option value="Manchas"><option value="Harfusha"><option value="Tobías"></datalist><label for="summary">Descripción breve</label><textarea id="summary" name="summary" maxlength="300" rows="2"></textarea>
+<div id="body-field" class="guide-composer">
+  <div class="guide-composer-bar">
+    <h3>Contenido de la lectura</h3>
+    <div class="guide-view-options" role="group" aria-label="Vista de la lectura">
+      <button type="button" id="guide-write" aria-controls="guide-edit-pane" aria-pressed="true">Escribir</button>
+      <button type="button" id="guide-read" aria-controls="guide-preview" aria-pressed="false">Vista previa</button>
+    </div>
+  </div>
+  <div id="guide-edit-pane">
+    <p class="quiet">Escribe un párrafo por línea. Coloca el cursor donde quieras una foto y pulsa «Insertar imagen aquí».</p>
+    <div id="guide-blocks"></div>
+    <div class="guide-block-actions guide-add-actions">
+      <button type="button" class="text-button" id="guide-add-text">Añadir texto al final</button>
+      <button type="button" class="text-button insert-image" id="guide-add-image">Añadir imagen al final</button>
+    </div>
+  </div>
+  <p id="guide-block-status" role="status"></p>
+  <article id="guide-preview" class="guide-article" aria-label="Vista previa de la lectura" hidden></article>
+</div>
+<div id="file-field"><label for="media-file" id="media-label">Archivo</label><input type="file" id="media-file"><p id="media-current" class="quiet"></p></div>
+<p id="editor-error" role="status"></p><div class="admin-actions"><button class="button admin-secondary" name="save" value="draft">Guardar borrador</button><button class="button primary" name="save" value="published">Publicar</button><button class="text-button" type="button" id="cancel-edit">Cancelar</button></div></form>
+<label id="filter-label" for="state-filter">Mostrar</label><select id="state-filter"></select><div id="admin-list"></div><div class="admin-actions" id="admin-pagination"><button type="button" class="text-button" id="prev-page">Anterior</button><span id="page-number"></span><button type="button" class="text-button" id="next-page">Siguiente</button></div></section></div></main></body></html>

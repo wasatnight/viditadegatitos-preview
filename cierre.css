@@ -33,11 +33,13 @@ footer.diary-closing {
 .closing-link .icon {width:20px;height:20px}
 .closing-link:hover {translate:0 -4px;background:var(--butter)}
 .closing-link[aria-current="page"] {background:#f1cbd4}
-.closing-home {display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-size:14px;min-height:44px;color:#f4dce3;text-decoration:underline;text-underline-offset:5px}
+.closing-home {display:inline-flex;justify-content:center;align-items:center;gap:12px;margin-top:26px;padding:10px 16px;border:1px solid #c48ba0;border-radius:999px;font-size:14px;font-weight:800;min-height:44px;color:var(--paper);text-decoration:none}
+.closing-home:hover {background:#8b3555}
 .closing-home .icon {width:18px;height:18px;rotate:-90deg}
 .diary-closing :focus-visible {outline-color:var(--butter)}
 .diary-closing .footer-bottom {color:#f4dce3;border-color:#a56279;max-width:1000px;margin-top:32px}
-.diary-closing .footer-bottom .text-button {color:var(--paper);font-size:12px}
+.diary-closing .footer-bottom .text-button {background:transparent;border-color:#c48ba0;color:var(--paper);font-size:12px}
+.diary-closing .footer-bottom .text-button:hover {background:#8b3555}
 @media(max-width:600px) {
   footer.diary-closing {border-radius:44px 44px 0 0;padding-top:38px;margin-top:24px}
   .closing-family {margin-bottom:22px}

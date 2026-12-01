@@ -1,11 +1,10 @@
-# Viditadegatitos
+# Vidita de Gatitos
 
-Diario de una mamá gatuna. Sitio estático publicado en GitHub Pages.
+Diario de una mamá gatuna. Vista previa pública en GitHub Pages.
 
-## Publicación del 30 de noviembre de 2026
+- La portada presenta a Nini, Manchas, Harfusha y Tobías. La sección «Una vidita con ustedes» incluye una ilustración de los cuatro.
+- La biblioteca y la galería se pueden explorar directamente desde el sitio.
+- El test «¿Qué gato eres?» tiene 48 resultados y permite compartirlos. La antigua dirección del videodiario lleva al test.
+- El juego de escondite incluye la casa de Ceci, el jardín, los coleccionables y una escena final.
 
-Portada con ilustración original y los retratos de Nini, Manchas, Harfusha y Tobías. Biblioteca con buscador, galería de tres carruseles en perspectiva, videodiario con MP4 H.264/AAC y cierre compartido. Juego de escondite con Ceci, jardín, coleccionables y escena final.
-
-Los enlaces antiguos de las guías redirigen a sus páginas actuales. Las fotos y fuentes se sirven localmente; licencias en assets/. El video conserva sus pistas originales sin recodificación y permite descarga progresiva.
-
-GitHub Pages no ofrece PHP ni SQLite. La comunidad conserva el aviso de próxima apertura; los datos y el servidor de desarrollo no se incluyen en esta publicación.
+Esta vista previa sirve contenido estático. El panel, las publicaciones dinámicas y la recepción de historias requieren una conexión con un despliegue de Convex. El cliente de GitHub Pages se genera sin la dirección del entorno de pruebas.

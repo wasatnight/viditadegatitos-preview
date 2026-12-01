@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fae7e9">
+<meta name="description" content="Descubre tu alter ego felino. Un test de personalidad con 48 retratos de gatos en pixel art.">
+<title>¿Qué gato eres? · Vidita de Gatitos</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="diario.css?v=acciones-3">
+<link rel="stylesheet" href="test-gatos.css?v=acciones-3">
+<script type="module" src="test-gatos.js?v=2"></script>
+</head>
+<body>
+<header class="quiz-header"><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="40" height="40"><span>Vidita de Gatitos</span></a><a class="text-button" href="index.html#test-gatos">Volver a casa</a></header>
+<main class="quiz">
+  <section id="welcome" class="quiz-intro">
+    <div class="intro-art" aria-hidden="true"><canvas id="intro-cat"></canvas></div>
+    <div>
+      <h1>¿Qué gato<br> <em>eres?</em></h1>
+      <p>¿De sofá, de aventuras o de los que se hacen amigos de todo el mundo? Descubre cuál de nuestros 48 gatos se parece más a ti.</p>
+      <button class="button primary" id="start" type="button">Empezar el test <span aria-hidden="true">→</span></button>
+      <p class="quiet">15 preguntas por partida · Sin cuenta</p>
+    </div>
+  </section>
+  <section id="play" class="quiz-paper" aria-labelledby="question" hidden>
+    <p id="progress-label"></p>
+    <progress id="progress" max="15" value="1" aria-label="Progreso del test"></progress>
+    <h1 id="question" tabindex="-1"></h1>
+    <div id="answers"></div>
+    <div class="quiz-controls"><button class="text-button" id="previous" type="button">Pregunta anterior</button><button class="button primary" id="next" type="button">Siguiente</button></div>
+  </section>
+  <section id="result" class="quiz-result" hidden>
+    <div class="result-art"><canvas id="result-cat" role="img"></canvas></div>
+    <div class="result-details">
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p class="appearance" id="appearance"></p>
+      <h2>Las cualidades que te hacen este gato</h2>
+      <ul id="traits"></ul>
+      <h2>Comparte qué gato eres</h2>
+      <div class="share-controls">
+        <button class="button primary" id="share" type="button">Compartir mi resultado</button>
+        <button class="text-button" id="copy" type="button">Copiar enlace</button>
+        <button class="text-button" id="download" type="button">Descargar imagen</button>
+      </div>
+      <p id="share-status" role="status"></p>
+      <div class="try-again"><button class="button secondary" id="again" type="button">Jugar con otras preguntas</button><button class="text-button" id="same" type="button">Repetir estas preguntas</button></div>
+      <p class="quiet">Un juego de personalidad inspirado en gatos reales.</p>
+    </div>
+  </section>
+  <noscript><p>Activa JavaScript para jugar el test.</p></noscript>
+</main>
+</body></html>

@@ -1,0 +1,73 @@
+.guide-article {
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+
+.guide-article figure.article-image {
+  margin: 22px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 5px 15px #65452c15;
+}
+
+.guide-article .article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.guide-article .article-image.image-center {
+  width: min(72%, 29rem);
+  margin-inline: auto;
+}
+
+.guide-article .article-image.image-left,
+.guide-article .article-image.image-right {
+  width: min(42%, 19rem);
+  margin-block: 5px 16px;
+}
+
+.guide-article .article-image.image-left {
+  float: left;
+  clear: both;
+  margin-right: 22px;
+}
+
+.guide-article .article-image.image-right {
+  float: right;
+  clear: both;
+  margin-left: 22px;
+}
+
+.guide-article .image-wide,
+.guide-article .image-center,
+.guide-article .article-back {
+  clear: both;
+}
+
+.guide-article .article-back {
+  display: table;
+}
+
+@media (max-width: 500px) {
+  .guide-article .article-image.image-left,
+  .guide-article .article-image.image-right {
+    float: none;
+    width: 72%;
+    margin-block: 20px;
+  }
+
+  .guide-article .article-image.image-left {
+    margin-inline: 0 auto;
+  }
+
+  .guide-article .article-image.image-right {
+    margin-inline: auto 0;
+  }
+}

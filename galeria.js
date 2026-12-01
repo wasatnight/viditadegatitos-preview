@@ -1,4 +1,4 @@
-(() => {
+export function renderGallery(photos) {
   const dialog = document.querySelector('#gallery-lightbox');
   let lastPhoto;
   const close = () => dialog.close();
@@ -10,16 +10,16 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
   });
   const family = ['Nini','Manchas','Harfusha','Tobías'].map((cat,i) => ({cat,title:cat,src:`assets/gatitas/presentacion-${['nini','manchas','harfusha','tobias'][i]}.webp`}));
-  const albums = [
-    {title:'La familia completa',description:'Cuatro caritas que hacen hogar.',photos:family},
-    {title:'Los días de Nini',description:'Sus colores, sus siestas y toda su curiosidad.',photos:window.galleryPhotos.filter(p=>p.cat==='Nini')},
-    {title:'El mundo de Manchas',description:'Una mirada, una travesura y otro recuerdo.',photos:window.galleryPhotos.filter(p=>p.cat==='Manchas')}
-  ];
+  const albums = [{title:'La familia completa',description:'Cuatro caritas que hacen hogar.',photos:family}];
+  for (const category of [...new Set(photos.map(photo => photo.cat))]) {
+    albums.push({title:'Recuerdos de '+category,description:'Sus días y pequeñas ocurrencias.',photos:photos.filter(photo => photo.cat === category)});
+  }
+  const safe = value => String(value).replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
   albums.forEach((album,albumIndex) => {
     const section = document.createElement('section');
     section.className='cat-album';
     section.setAttribute('aria-labelledby',`album-title-${albumIndex}`);
-    section.innerHTML=`<div class="album-heading wrap"><div><h2 id="album-title-${albumIndex}">${album.title}</h2><p>${album.description}</p></div><div class="reel-controls"><button class="previous" aria-label="Foto anterior de ${album.title}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="next" aria-label="Siguiente foto de ${album.title}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div><div class="reel-stage" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="${album.title}. Usa las flechas del teclado para cambiar de foto."></div><p class="reel-status" role="status" aria-live="polite"></p>`;
+    section.innerHTML=`<div class="album-heading wrap"><div><h2 id="album-title-${albumIndex}">${safe(album.title)}</h2><p>${safe(album.description)}</p></div><div class="reel-controls"><button class="previous" aria-label="Foto anterior de ${safe(album.title)}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="next" aria-label="Siguiente foto de ${safe(album.title)}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div><div class="reel-stage" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="${safe(album.title)}. Usa las flechas del teclado para cambiar de foto."></div><p class="reel-status" role="status" aria-live="polite"></p>`;
     document.querySelector('#album-carousels').append(section);
     const stage=section.querySelector('.reel-stage');
     let current=0;
@@ -71,4 +71,4 @@
     window.addEventListener('resize',render);
     render();
   });
-})();
+}

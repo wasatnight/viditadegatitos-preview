@@ -36,9 +36,9 @@
       // The family portraits settle into their album positions.
       gsap.from('.family-portrait', {y: 24, stagger: .08, duration: .9, ease: 'power3.out'});
       gsap.from('.hero-center', {y: 16, duration: .85, ease: 'power3.out', delay: .08});
-      gsap.from('.meet-photos .polaroid', {
-        y: 30, stagger: .09, duration: .85, ease: 'power3.out',
-        scrollTrigger: {trigger: '.meet-photos', start: 'top 88%', once: true}
+      gsap.from('.meet-illustration', {
+        y: 20, duration: .85, ease: 'power3.out',
+        scrollTrigger: {trigger: '.meet-illustration', start: 'top 88%', once: true}
       });
       gsap.from('.game-postcard', {
         rotation: 7, y: 22, duration: .9, ease: 'power3.out',
