@@ -586,8 +586,8 @@ input,textarea {
   line-height:1.9;
   margin-bottom:17px;
 }
-.meet-copy .text-button {
-  margin-top:12px;
+.meet-copy .meet-signoff {
+  color:var(--rose);
 }
 .meet-illustration {
   display:block;
