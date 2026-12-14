@@ -19,7 +19,7 @@ async function library(list) {
 }
 
 async function gallery() {
-  const { renderGallery } = await import('./galeria.js');
+  const { renderGallery } = await import('./galeria.js?v=carretes-1');
   let photos = window.galleryPhotos;
   if (connected) {
     const rows = await getPublished('photo');

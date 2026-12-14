@@ -5,8 +5,10 @@ body {background:var(--sage)}
 .album-intro h1 em {color:var(--rose);font-style:normal}
 .album-intro p {max-width:520px;margin:26px auto 0}
 .cat-album {padding-block:46px 52px;overflow:hidden}
-.cat-album:nth-child(2) {background:#fae7e9}
-.cat-album:nth-child(3) {background:var(--paper)}
+.cat-album[data-cat="manchas"] {background:var(--pink-light)}
+.cat-album[data-cat="nini"] {background:var(--paper)}
+.cat-album[data-cat="harfusha"] {background:var(--sage)}
+.cat-album[data-cat="tobias"] {background:#f9e7dd}
 .album-heading {display:flex;justify-content:space-between;gap:24px;align-items:end}
 .album-heading h2 {font-size:clamp(32px,4vw,48px)}
 .album-heading p {margin-top:12px;font-size:15px}

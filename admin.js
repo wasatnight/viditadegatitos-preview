@@ -1,5 +1,6 @@
 import { connected, login, logout, SessionExpiredError, upload, timestamp, element, review, getEntries, moderate, setEntryState, saveEntry } from './convex-client.js?v=sesion-1';
 
+import { familyCats, findFamilyCat } from './family-albums.js';
 import { createGuideEditor } from './guide-editor.js';
 
 const byId = id => document.getElementById(id);
@@ -7,6 +8,7 @@ const loginForm = byId('login');
 const editor = byId('editor');
 const guideEditor = createGuideEditor(editor, upload);
 const editorError = byId('editor-error');
+const photoCategory = byId('photo-category');
 const workspace = byId('workspace');
 const status = byId('admin-status');
 const filter = byId('state-filter');
@@ -70,6 +72,10 @@ async function load() {
   const cards = rows.slice(0,batch).map(row => {
     const card = element('article', null, 'admin-row');
     card.append(element('h3', row.name || row.title), element('p', labels[row.state] + ' · ' + timestamp(row.created_at), 'quiet'));
+    if (current === 'photo') {
+      const cat = findFamilyCat(row.category)?.name ?? row.category;
+      card.append(element('p', cat ? 'Carrete: ' + cat : 'Sin carrete', 'quiet'));
+    }
     if (row.story || row.summary) card.append(element('p', row.story || row.summary));
     const actions = element('div', null, 'admin-actions');
     function stateButton(label, state, important) {
@@ -126,7 +132,17 @@ function openEditor(row = null) {
   editing = row;
   editor.reset();
   for (const key of ['title','category','summary']) editor.elements.namedItem(key).value = row?.[key] || '';
-  byId('category-label').textContent = tab === 'photo' ? 'Gatito' : 'Tema';
+  const isPhoto = tab === 'photo';
+  byId('guide-category-field').hidden = isPhoto;
+  byId('photo-category-field').hidden = !isPhoto;
+  if (isPhoto) {
+    const category = row?.category || '';
+    const knownCat = findFamilyCat(category);
+    photoCategory.replaceChildren(new Option('Elige un carrete', ''),
+      ...familyCats.map(cat => new Option('Recuerdos de ' + cat.name, cat.name)));
+    if (category && !knownCat) photoCategory.add(new Option(category, category));
+    photoCategory.value = knownCat?.name ?? category;
+  }
   byId('body-field').hidden = tab !== 'guide';
   byId('file-field').hidden = tab === 'guide';
   byId('media-file').accept = 'image/jpeg,image/png,image/webp';
@@ -180,10 +196,15 @@ editor.addEventListener('submit', event => {
     const fields = new FormData(editor);
     const data = Object.fromEntries(['title','summary','category'].map(key => [key,fields.get(key).trim()]));
     const file = byId('media-file').files[0];
+    if (kind === 'photo') data.category = photoCategory.value;
     if (!data.title) throw new Error('Escribe un título.');
     data.body = '';
-    if (state === 'published' && kind !== 'guide' && !file && !row?.media_path && !row?.legacy_key) throw new Error('Selecciona un archivo para publicar.');
     editorError.textContent = '';
+    if (state === 'published' && kind === 'photo' && !data.category) {
+      editorError.textContent = 'Elige el carrete donde quieres publicar esta foto.';
+      return;
+    }
+    if (state === 'published' && kind !== 'guide' && !file && !row?.media_path && !row?.legacy_key) throw new Error('Selecciona un archivo para publicar.');
     const lockedInputs = [...editor.querySelectorAll('input:not([type=file]), textarea')].filter(input => !input.readOnly);
     lockedInputs.forEach(input => { input.readOnly = true; });
     try {

@@ -1,3 +1,5 @@
+import { familyCats, findFamilyCat } from './family-albums.js';
+
 export function renderGallery(photos) {
   const dialog = document.querySelector('#gallery-lightbox');
   let lastPhoto;
@@ -9,20 +11,46 @@ export function renderGallery(photos) {
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
   });
-  const family = ['Nini','Manchas','Harfusha','Tobías'].map((cat,i) => ({cat,title:cat,src:`assets/gatitas/presentacion-${['nini','manchas','harfusha','tobias'][i]}.webp`}));
+  const family = familyCats.map(({id, name}) => ({
+    id, cat: name, title: name, src: 'assets/gatitas/presentacion-' + id + '.webp',
+  }));
   const albums = [{title:'La familia completa',description:'Cuatro caritas que hacen hogar.',photos:family}];
-  for (const category of [...new Set(photos.map(photo => photo.cat))]) {
-    albums.push({title:'Recuerdos de '+category,description:'Sus días y pequeñas ocurrencias.',photos:photos.filter(photo => photo.cat === category)});
+  const byCategory = new Map();
+  for (const photo of photos) {
+    const cat = findFamilyCat(photo.cat)?.name ?? photo.cat;
+    if (!byCategory.has(cat)) byCategory.set(cat, []);
+    byCategory.get(cat).push({ ...photo, cat });
   }
+  const memories = (cat, photos, id) => ({
+    id, title: 'Recuerdos de ' + cat, description: 'Sus días y pequeñas ocurrencias.', photos,
+  });
+  const albumOrder = ['manchas', 'nini', 'harfusha', 'tobias'];
+  for (const id of albumOrder) {
+    const portrait = family.find(photo => photo.id === id);
+    const photos = byCategory.get(portrait.cat) ?? [];
+    const albumPhotos = id === 'harfusha' || id === 'tobias' || !photos.length
+      ? [...photos, portrait] : photos;
+    albums.push(memories(portrait.cat, albumPhotos, id));
+    byCategory.delete(portrait.cat);
+  }
+  for (const [cat, photos] of byCategory) albums.push(memories(cat, photos));
   const safe = value => String(value).replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
   albums.forEach((album,albumIndex) => {
     const section = document.createElement('section');
     section.className='cat-album';
+    if (album.id) section.dataset.cat = album.id;
     section.setAttribute('aria-labelledby',`album-title-${albumIndex}`);
     section.innerHTML=`<div class="album-heading wrap"><div><h2 id="album-title-${albumIndex}">${safe(album.title)}</h2><p>${safe(album.description)}</p></div><div class="reel-controls"><button class="previous" aria-label="Foto anterior de ${safe(album.title)}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="next" aria-label="Siguiente foto de ${safe(album.title)}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div><div class="reel-stage" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="${safe(album.title)}. Usa las flechas del teclado para cambiar de foto."></div><p class="reel-status" role="status" aria-live="polite"></p>`;
     document.querySelector('#album-carousels').append(section);
     const stage=section.querySelector('.reel-stage');
     let current=0;
+    const canBrowse = album.photos.length > 1;
+    if (!canBrowse) {
+      section.querySelector('.reel-controls').hidden = true;
+      stage.removeAttribute('tabindex');
+      stage.removeAttribute('aria-roledescription');
+      stage.setAttribute('aria-label', album.title);
+    }
     const cards=album.photos.map((photo,index)=>{
       const card=document.createElement('button');
       card.className='reel-photo';
@@ -59,9 +87,9 @@ export function renderGallery(photos) {
     function move(delta){current=(current+delta+cards.length)%cards.length;render();}
     section.querySelector('.previous').addEventListener('click',()=>move(-1));
     section.querySelector('.next').addEventListener('click',()=>move(1));
-    stage.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1);stage.focus({preventScroll:true});}});
+    stage.addEventListener('keydown',event=>{if(canBrowse && (event.key==='ArrowRight'||event.key==='ArrowLeft')){event.preventDefault();move(event.key==='ArrowRight'?1:-1);stage.focus({preventScroll:true});}});
     let start;
-    stage.addEventListener('pointerdown',event=>{if(event.isPrimary)start={x:event.clientX,y:event.clientY};});
+    stage.addEventListener('pointerdown',event=>{if(canBrowse && event.isPrimary)start={x:event.clientX,y:event.clientY};});
     stage.addEventListener('pointerup',event=>{
       if(!start)return;
       const dx=event.clientX-start.x,dy=event.clientY-start.y;start=null;
